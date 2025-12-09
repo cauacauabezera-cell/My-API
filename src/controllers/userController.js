@@ -1,16 +1,16 @@
 let users = require("../data/users")
 
-exports.getAll = (req, res) => {
+const getAll = (req, res) => {
   res.json(users)
 }
 
-exports.getOne = (req, res) => {
+const getOne = (req, res) => {
   const user = users.find(u => u.id === Number(req.params.id))
   if (!user) return res.status(404).json({ error: "Usuário não encontrado" })
   res.json(user)
 }
 
-exports.create = (req, res) => {
+const create = (req, res) => {
   const newUser = {
     id: users.length + 1,
     nome: req.body.nome,
@@ -22,7 +22,7 @@ exports.create = (req, res) => {
   res.status(201).json(newUser)
 }
 
-exports.update = (req, res) => {
+const update = (req, res) => {
   const user = users.find(u => u.id === Number(req.params.id))
   if (!user) return res.status(404).json({ error: "Usuário não encontrado" })
 
@@ -33,7 +33,7 @@ exports.update = (req, res) => {
   res.json(user)
 }
 
-exports.patch = (req, res) => {
+const patch = (req, res) => {
   const user = users.find(u => u.id === Number(req.params.id))
   if (!user) return res.status(404).json({ error: "Usuário não encontrado" })
 
@@ -46,8 +46,10 @@ exports.patch = (req, res) => {
   res.json(user)
 }
 
-exports.delete = (req, res) => {
+const deleteOne = (req, res) => {
   const id = Number(req.params.id)
   users = users.filter(u => u.id !== id)
   res.json({ message: "Usuário removido" })
 }
+
+module.exports = { getAll, getOne, create, update, patch, delete: deleteOne }

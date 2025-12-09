@@ -1,4 +1,4 @@
-exports.getHelp = (req, res) => {
+const getHelp = (req, res) => {
   const guide = {
     endpoints: [
       { method: "GET",    path: "/users",        desc: "Get all users" },
@@ -12,3 +12,5 @@ exports.getHelp = (req, res) => {
 
   res.json(guide)
 }
+
+module.exports = { getHelp }
